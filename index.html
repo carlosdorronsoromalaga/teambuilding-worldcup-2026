@@ -1211,10 +1211,9 @@ function openTeamModal(teamName){
         <div class="tm-history">${esc(d.h)}</div>
       </div>
       <div class="tm-section">
-        <div class="tm-section-title">Análisis MaaliMetrics</div>
+        <div class="tm-section-title">Análisis Táctico</div>
         <div class="tm-note">${esc(d.n)}</div>
       </div>
-      <a class="tm-cta" href="${CONFIG.mm.websiteUrl}" target="_blank">Ver análisis completo en MaaliMetrics →</a>
       `:'<div style="text-align:center;padding:30px;color:rgba(255,255,255,.4)">Sin datos tácticos disponibles para este equipo</div>'}
     </div>`;
   overlay.style.display='flex';
@@ -1983,7 +1982,7 @@ function updStats(){document.getElementById('sp').textContent=Object.keys(PARTS)
 
 async function testLogin(name){
   show('lo');
-  const email=name.toLowerCase().replace(/ /g,'.')+'.test@io.com';
+  const email=name.toLowerCase().replace(/ /g,'.')+'.test@empresa.com';
   if(!PARTS[name]){await db.from('participants').upsert({name,email},{onConflict:'name'});PARTS[name]=email;}
   await loadUP(name);
   if(Object.keys(LP).length<50)fillRandom();
@@ -2550,7 +2549,7 @@ async function clearAllResults(){
   }catch(e){toast('Error: '+e.message,'err');}
 }
 async function seedTestUsers(){
-  const users=[{name:'Ana Garc\u00eda',email:'ana.garcia.test@io.com'},{name:'Carlos L\u00f3pez',email:'carlos.lopez.test@io.com'},{name:'Mar\u00eda Ruiz',email:'maria.ruiz.test@io.com'}];
+  const users=[{name:'Ana Garc\u00eda',email:'ana.garcia.test@empresa.com'},{name:'Carlos L\u00f3pez',email:'carlos.lopez.test@empresa.com'},{name:'Mar\u00eda Ruiz',email:'maria.ruiz.test@empresa.com'}];
   for(const u of users){
     if(!PARTS[u.name]){await db.from('participants').upsert({name:u.name,email:u.email},{onConflict:'name'});PARTS[u.name]=u.email;}
     const rows=[];
